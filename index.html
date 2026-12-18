@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cambridge Academy of Professionals | Official Verification & Portal Gateway</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <style>
+    :root {
+      --cap-navy: #253466;
+      --cap-navy-dark: #1B274F;
+      --cap-navy-light: #314380;
+      --cap-orange: #FF8210;
+      --cap-orange-hover: #E56F05;
+      --cap-orange-soft: rgba(255, 130, 16, 0.12);
+      --cap-bg: #F6F8FB;
+      --cap-surface: #FFFFFF;
+      --cap-border: #E2E8F0;
+      --cap-text-main: #1E293B;
+      --cap-text-muted: #64748B;
+      --cap-success: #0F766E;
+      --cap-success-bg: #ECFDF5;
+      --cap-success-border: #A7F3D0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cap-bg);
+      color: var(--cap-text-main);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Sticky Navbar */
+    .cap-navbar {
+      background-color: var(--cap-surface);
+      border-bottom: 1px solid var(--cap-border);
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+      z-index: 1030;
+      box-shadow: 0 2px 12px rgba(37, 52, 102, 0.04);
+    }
+
+    .cap-nav-link {
+      color: var(--cap-navy) !important;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: 0.5rem 0.95rem !important;
+      border-radius: 0.5rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .cap-nav-link:hover,
+    .cap-nav-link.active-nav {
+      color: var(--cap-orange) !important;
+      background-color: rgba(37, 52, 102, 0.04);
+    }
+
+    /* Dropdown Menu Styling */
+    .cap-dropdown-menu {
+      border: 1px solid var(--cap-border);
+      border-radius: 0.875rem;
+      padding: 0.5rem;
+      box-shadow: 0 12px 32px rgba(37, 52, 102, 0.12);
+      min-width: 280px;
+      margin-top: 0.5rem !important;
+    }
+
+    .cap-dropdown-item {
+      border-radius: 0.625rem;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      transition: background-color 0.18s ease;
+      cursor: pointer;
+    }
+
+    .cap-dropdown-item:hover {
+      background-color: var(--cap-bg);
+    }
+
+    .cap-dropdown-item.active-item {
+      background-color: rgba(255, 130, 16, 0.08);
+    }
+
+    .cap-dropdown-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 0.5rem;
+      background-color: var(--cap-orange-soft);
+      color: var(--cap-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    /* Buttons */
+    .btn-cap-orange {
+      background-color: var(--cap-orange);
+      border: 1px solid var(--cap-orange);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.925rem;
+      padding: 0.6rem 1.45rem;
+      border-radius: 50px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(255, 130, 16, 0.25);
+    }
+
+    .btn-cap-orange:hover,
+    .btn-cap-orange:focus {
+      background-color: var(--cap-orange-hover);
+      border-color: var(--cap-orange-hover);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(255, 130, 16, 0.35);
+    }
+
+    .btn-cap-orange-rect {
+      background-color: var(--cap-orange);
+      border: 1px solid var(--cap-orange);
+      color: #FFFFFF;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.75rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(255, 130, 16, 0.22);
+    }
+
+    .btn-cap-orange-rect:hover,
+    .btn-cap-orange-rect:focus {
+      background-color: var(--cap-orange-hover);
+      border-color: var(--cap-orange-hover);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .btn-cap-navy {
+      background-color: var(--cap-navy);
+      border: 1px solid var(--cap-navy);
+      color: #FFFFFF;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-cap-navy:hover,
+    .btn-cap-navy:focus {
+      background-color: var(--cap-navy-dark);
+      border-color: var(--cap-navy-dark);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: rgba(37, 52, 102, 0.07);
+      color: var(--cap-navy);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.42rem 0.95rem;
+      border-radius: 50px;
+      border: 1px solid rgba(37, 52, 102, 0.12);
+    }
+
+    .hero-title {
+      color: var(--cap-navy);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      line-height: 1.2;
+    }
+
+    /* Bento Cards matching Reference Image */
+    .bento-navy-card {
+      background-color: var(--cap-navy);
+      color: #FFFFFF;
+      border-radius: 1.25rem;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 14px 30px rgba(37, 52, 102, 0.16);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .bento-navy-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 38px rgba(37, 52, 102, 0.24);
+    }
+
+    /* Decorative subtle corner ring matching reference design */
+    .bento-navy-card::after {
+      content: "";
+      position: absolute;
+      bottom: -42px;
+      right: -42px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      pointer-events: none;
+    }
+
+    .bento-navy-card.featured-top-accent {
+      border-top: 3px solid var(--cap-orange);
+    }
+
+    .bento-white-card {
+      background-color: var(--cap-surface);
+      color: var(--cap-text-main);
+      border-radius: 1.25rem;
+      padding: 1.85rem;
+      border: 1px solid var(--cap-border);
+      box-shadow: 0 8px 24px rgba(37, 52, 102, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .bento-white-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 130, 16, 0.45);
+      box-shadow: 0 16px 32px rgba(37, 52, 102, 0.09);
+    }
+
+    .orange-icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 0.75rem;
+      background-color: var(--cap-orange);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 6px 14px rgba(255, 130, 16, 0.28);
+      flex-shrink: 0;
+    }
+
+    .card-action-link-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.925rem;
+      text-decoration: none;
+      margin-top: 1.25rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 0.5rem;
+      background-color: rgba(255, 255, 255, 0.1);
+      width: fit-content;
+      transition: background-color 0.2s ease, gap 0.2s ease;
+    }
+
+    .bento-navy-card:hover .card-action-link-light {
+      background-color: var(--cap-orange);
+      gap: 0.65rem;
+    }
+
+    /* Section Header Divider & Distinct Login Band */
+    .portal-section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cap-navy);
+    }
+
+    .portal-section-rule {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(37, 52, 102, 0.18) 0%, rgba(37, 52, 102, 0.04) 100%);
+      flex-grow: 1;
+    }
+
+    .login-gateway-band {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EEF2F9 100%);
+      border: 1px solid #DCE3F0;
+      border-radius: 1.5rem;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 10px 28px rgba(37, 52, 102, 0.05);
+    }
+
+    .login-horizontal-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--cap-border);
+      border-left: 5px solid var(--cap-navy);
+      border-radius: 1.15rem;
+      padding: 1.65rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      box-shadow: 0 6px 20px rgba(37, 52, 102, 0.04);
+      cursor: pointer;
+    }
+
+    .login-horizontal-card.accent-orange-left {
+      border-left-color: var(--cap-orange);
+    }
+
+    .login-horizontal-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(37, 52, 102, 0.1);
+      border-color: rgba(37, 52, 102, 0.25);
+    }
+
+    .login-horizontal-card.accent-orange-left:hover {
+      border-left-color: var(--cap-orange);
+    }
+
+    .login-icon-soft {
+      width: 52px;
+      height: 52px;
+      border-radius: 0.9rem;
+      background-color: #EEF2F9;
+      color: var(--cap-navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .login-horizontal-card.accent-orange-left .login-icon-soft {
+      background-color: var(--cap-orange-soft);
+      color: var(--cap-orange);
+    }
+
+    .login-horizontal-card:hover .login-icon-soft {
+      background-color: var(--cap-navy);
+      color: #FFFFFF;
+    }
+
+    .login-horizontal-card.accent-orange-left:hover .login-icon-soft {
+      background-color: var(--cap-orange);
+      color: #FFFFFF;
+    }
+
+    .login-role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.7rem;
+      border-radius: 50px;
+      background-color: #F1F5F9;
+      color: var(--cap-navy);
+    }
+
+    .btn-login-portal-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.58rem 1.2rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--cap-navy);
+      color: var(--cap-navy);
+      background-color: transparent;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .login-horizontal-card:hover .btn-login-portal-outline {
+      background-color: var(--cap-navy);
+      color: #FFFFFF;
+    }
+
+    .login-horizontal-card.accent-orange-left .btn-login-portal-outline {
+      border-color: var(--cap-orange);
+      color: var(--cap-orange-hover);
+    }
+
+    .login-horizontal-card.accent-orange-left:hover .btn-login-portal-outline {
+      background-color: var(--cap-orange);
+      border-color: var(--cap-orange);
+      color: #FFFFFF;
+    }
+
+    /* Sub-page Containers & Forms */
+    .portal-panel {
+      background-color: var(--cap-surface);
+      border: 1px solid var(--cap-border);
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 30px rgba(37, 52, 102, 0.06);
+    }
+
+    .form-label-cap {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--cap-navy);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-control-cap,
+    .form-select-cap {
+      border: 1.5px solid var(--cap-border);
+      border-radius: 0.75rem;
+      padding: 0.72rem 1rem;
+      font-size: 0.95rem;
+      color: var(--cap-text-main);
+      background-color: #FFFFFF;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control-cap:focus,
+    .form-select-cap:focus {
+      border-color: var(--cap-navy);
+      box-shadow: 0 0 0 3.5px rgba(37, 52, 102, 0.12);
+      outline: none;
+    }
+
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cap-navy);
+      background-color: #EEF2F9;
+      border: 1px dashed rgba(37, 52, 102, 0.3);
+      padding: 0.32rem 0.75rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .demo-pill:hover {
+      background-color: var(--cap-orange-soft);
+      border-color: var(--cap-orange);
+      color: var(--cap-orange-hover);
+    }
+
+    /* Verification Result Card */
+    .verified-certificate-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFD 100%);
+      border: 1.5px solid var(--cap-success-border);
+      border-top: 5px solid var(--cap-success);
+      border-radius: 1.15rem;
+      padding: 1.75rem;
+      box-shadow: 0 12px 28px rgba(15, 118, 110, 0.08);
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--cap-success-bg);
+      color: var(--cap-success);
+      border: 1px solid var(--cap-success-border);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      padding: 0.4rem 0.85rem;
+      border-radius: 50px;
+    }
+
+    /* Login Split Banner Header */
+    .login-card-header-navy {
+      background-color: var(--cap-navy);
+      color: #FFFFFF;
+      padding: 2rem 2rem 1.75rem;
+      border-top-left-radius: 1.2rem;
+      border-top-right-radius: 1.2rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 3px solid var(--cap-orange);
+    }
+
+    /* Footer matching Reference Image */
+    .cap-footer {
+      background-color: var(--cap-navy);
+      color: #CBD5E1;
+      border-top: 3px solid var(--cap-orange);
+      margin-top: auto;
+      padding-top: 3.75rem;
+      padding-bottom: 2rem;
+    }
+
+    .footer-logo-box {
+      background-color: #FFFFFF;
+      border-radius: 0.5rem;
+      padding: 0.9rem 1.15rem;
+      display: inline-block;
+      margin-bottom: 1.15rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      max-width: 100%;
+    }
+
+    .footer-col-title {
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.15rem;
+    }
+
+    .footer-link {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: inline-block;
+      margin-bottom: 0.65rem;
+      transition: color 0.18s ease, transform 0.18s ease;
+      cursor: pointer;
+    }
+
+    .footer-link:hover {
+      color: var(--cap-orange);
+      transform: translateX(3px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      font-size: 0.84rem;
+      color: #94A3B8;
+    }
+
+    .scroll-top-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .scroll-top-btn:hover {
+      background-color: var(--cap-orange);
+      border-color: var(--cap-orange);
+      transform: translateY(-2px);
+    }
+
+    /* Prototype View Switching (Remove when splitting into separate Laravel Blade views) */
+    .portal-view {
+      display: none;
+    }
+
+    .portal-view.active-view {
+      display: block;
+    }
+
+    /* Responsive adjustments down to 350px */
+    @media (max-width: 575.98px) {
+
+      .bento-navy-card,
+      .login-horizontal-card {
+        padding: 1.4rem;
+      }
+
+      .login-gateway-band {
+        padding: 1.4rem 1.1rem;
+      }
+
+      .login-card-header-navy {
+        padding: 1.5rem 1.35rem;
+      }
+
+      .cap-navbar .navbar-brand svg {
+        max-width: 185px;
+        height: auto;
+      }
+
+      .btn-cap-orange {
+        padding: 0.52rem 1.15rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    .brand-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 150px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================================
+       STICKY NAVIGATION BAR
+       ========================================================= -->
+  <nav class="navbar navbar-expand-lg sticky-top cap-navbar">
+    <div class="container">
+      <!-- Brand Logo -->
+      <a class="navbar-brand" href="/">
+        <div class="brand-content">
+          <img src="https://cambridgeacademy.uk/contents/website/imgs/Cambridge-transparent.png" class="img-fluid"
+            alt="">
+        </div>
+      </a>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+        data-bs-target="#capMainNavbar" aria-controls="capMainNavbar" aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Nav Links & Dropdowns -->
+      <div class="collapse navbar-collapse" id="capMainNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+          <!-- Home -->
+          <li class="nav-item">
+            <a class="nav-link cap-nav-link active-nav" id="nav-home" href="#home" data-cap-target="home">
+              Portal Home
+            </a>
+          </li>
+
+          <!-- Verification Dropdown (3 Pages) -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle cap-nav-link" id="nav-verification-dropdown" href="#" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Verification
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end cap-dropdown-menu" aria-labelledby="nav-verification-dropdown">
+              <li>
+                <a class="dropdown-item cap-dropdown-item" id="drop-verify-cert" href="#verify-cert"
+                  data-cap-target="verify-cert">
+                  <div class="cap-dropdown-icon">
+                    <i class="bi bi-patch-check-fill"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold text-dark" style="font-size: 0.88rem;">Certificate Verification</div>
+                    <div class="text-muted" style="font-size: 0.76rem;">Validate individual certificates &amp; diplomas
+                    </div>
+                  </div>
+                </a>
+              </li>
+              <li class="mt-1">
+                <a class="dropdown-item cap-dropdown-item" id="drop-verify-center" href="#verify-center"
+                  data-cap-target="verify-center">
+                  <div class="cap-dropdown-icon">
+                    <i class="bi bi-building-check"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold text-dark" style="font-size: 0.88rem;">Center Verification</div>
+                    <div class="text-muted" style="font-size: 0.76rem;">Confirm authorized training &amp; exam centers
+                    </div>
+                  </div>
+                </a>
+              </li>
+              <li class="mt-1">
+                <a class="dropdown-item cap-dropdown-item" id="drop-verify-member" href="#verify-member"
+                  data-cap-target="verify-member">
+                  <div class="cap-dropdown-icon">
+                    <i class="bi bi-person-check-fill"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold text-dark" style="font-size: 0.88rem;">Member Verification</div>
+                    <div class="text-muted" style="font-size: 0.76rem;">Verify active professional membership status
+                    </div>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Login Dropdown (2 Pages) -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle cap-nav-link" id="nav-login-dropdown" href="#" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Login
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end cap-dropdown-menu" aria-labelledby="nav-login-dropdown">
+              <li>
+                <a class="dropdown-item cap-dropdown-item" id="drop-login-member" href="#login-member"
+                  data-cap-target="login-member">
+                  <div class="cap-dropdown-icon">
+                    <i class="bi bi-person-badge-fill"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold text-dark" style="font-size: 0.88rem;">Member Login</div>
+                    <div class="text-muted" style="font-size: 0.76rem;">Access member dashboard, exams &amp; credentials
+                    </div>
+                  </div>
+                </a>
+              </li>
+              <li class="mt-1">
+                <a class="dropdown-item cap-dropdown-item" id="drop-login-center" href="#login-center"
+                  data-cap-target="login-center">
+                  <div class="cap-dropdown-icon">
+                    <i class="bi bi-shield-lock-fill"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold text-dark" style="font-size: 0.88rem;">Center Login</div>
+                    <div class="text-muted" style="font-size: 0.76rem;">Authorized center administration console</div>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Orange Pill CTA (Replace href with your main Laravel home route e.g. {{ url('/') }}) -->
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a href="/" class="btn btn-cap-orange w-100 w-lg-auto">
+              <i class="bi bi-box-arrow-up-right me-1"></i> Back to Website
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       MAIN DYNAMIC CONTENT AREA
+       ========================================================= -->
+  <main class="flex-grow-1 py-4 py-md-5">
+
+    <!-- =======================================================
+         VIEW 0: PORTAL HOME (3 NAVY VERIFICATION + 2 WHITE LOGIN)
+         ======================================================= -->
+    <section id="view-home" class="portal-view active-view">
+      <div class="container">
+        <!-- Centered Hero Heading -->
+        <div class="text-center mx-auto mb-4 mb-md-5" style="max-width: 780px;">
+          <div class="hero-badge mb-3">
+            <i class="bi bi-shield-fill-check text-warning"></i>
+            <span>Official Authentication &amp; Portal Gateway</span>
+          </div>
+          <h1 class="hero-title mb-3">
+            Official Verification &amp; Access Portal.
+          </h1>
+          <p class="text-muted fs-6 mb-0 px-2">
+            Verify issued certificates, authorized centers, and registered members, or securely access your Member and
+            Center portals through Cambridge Academy of Professionals.
+          </p>
+        </div>
+
+        <!-- SECTION 1: PUBLIC REGISTRY & VERIFICATION (3 DEEP NAVY VERTICAL CARDS) -->
+        <div class="mb-5">
+          <div class="d-flex align-items-center gap-3 mb-3 px-1">
+            <span class="portal-section-label">
+              <i class="bi bi-patch-check-fill" style="color: var(--cap-orange);"></i>
+              Public Registry &amp; Verification
+            </span>
+            <div class="portal-section-rule"></div>
+            <span class="small text-muted d-none sm-inline d-sm-inline" style="font-size: 0.8rem;">Instant Credential
+              Lookup</span>
+          </div>
+
+          <div class="row g-4">
+            <!-- Block 1: Certificate Verification -->
+            <div class="col-12 col-lg-4">
+              <div class="bento-navy-card" data-cap-target="verify-cert" role="button" tabindex="0">
+                <div>
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div class="orange-icon-box">
+                      <i class="bi bi-file-earmark-text"></i>
+                    </div>
+                    <span class="badge rounded-pill px-3 py-2 d-none"
+                      style="background: rgba(255,255,255,0.1); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.04em;">
+                      VERIFICATION 01
+                    </span>
+                  </div>
+                  <h2 class="h4 fw-bold text-white mb-2">Certificate Verification</h2>
+                  <p class="mb-0" style="color: #CBD5E1; font-size: 0.93rem; line-height: 1.65;">
+                    Instantly authenticate official professional certificates, executive diplomas, and specialist
+                    credentials using a unique Certificate ID.
+                  </p>
+                </div>
+                <a href="#verify-cert" data-cap-target="verify-cert" class="card-action-link-light">
+                  <span>Verify Certificate</span>
+                  <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Block 2: Center Verification -->
+            <div class="col-12 col-lg-4">
+              <div class="bento-navy-card featured-top-accent" data-cap-target="verify-center" role="button"
+                tabindex="0">
+                <div>
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div class="orange-icon-box">
+                      <i class="bi bi-buildings"></i>
+                    </div>
+                    <span class="badge rounded-pill px-3 py-2 d-none"
+                      style="background: rgba(255,255,255,0.1); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.04em;">
+                      VERIFICATION 02
+                    </span>
+                  </div>
+                  <h2 class="h4 fw-bold text-white mb-2">Center Verification</h2>
+                  <p class="mb-0" style="color: #CBD5E1; font-size: 0.93rem; line-height: 1.65;">
+                    Confirm the official authorization status, approved program scope, and active accreditation standing
+                    of affiliated centers worldwide.
+                  </p>
+                </div>
+                <a href="#verify-center" data-cap-target="verify-center" class="card-action-link-light">
+                  <span>Verify Center</span>
+                  <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Block 3: Member Verification -->
+            <div class="col-12 col-lg-4">
+              <div class="bento-navy-card" data-cap-target="verify-member" role="button" tabindex="0">
+                <div>
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div class="orange-icon-box">
+                      <i class="bi bi-person-check"></i>
+                    </div>
+                    <span class="badge rounded-pill px-3 py-2 d-none"
+                      style="background: rgba(255,255,255,0.1); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.04em;">
+                      VERIFICATION 03
+                    </span>
+                  </div>
+                  <h2 class="h4 fw-bold text-white mb-2">Member Verification</h2>
+                  <p class="mb-0" style="color: #CBD5E1; font-size: 0.93rem; line-height: 1.65;">
+                    Validate active professional membership grade, fellowship standing, and registration validity via
+                    unique Member ID.
+                  </p>
+                </div>
+                <a href="#verify-member" data-cap-target="verify-member" class="card-action-link-light">
+                  <span>Verify Member</span>
+                  <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: AUTHORIZED PORTAL ACCESS (DISTINCT TINTED BAND + HORIZONTAL SPLIT CARDS) -->
+        <div class="login-gateway-band">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div>
+              <div class="portal-section-label mb-1">
+                <i class="bi bi-shield-lock-fill" style="color: var(--cap-navy);"></i>
+                Authorized Portal Access
+              </div>
+              <h2 class="h4 fw-bold mb-0" style="color: var(--cap-navy);">Member &amp; Center Sign-In</h2>
+            </div>
+            <span class="badge bg-white text-secondary border px-3 py-2 rounded-pill"
+              style="font-size: 0.76rem; font-weight: 600;">
+              <i class="bi bi-lock-fill me-1 text-success"></i> Encrypted Account Gateway
+            </span>
+          </div>
+
+          <div class="row g-4">
+            <!-- Block 4: Member Login (Horizontal Split Card with Orange Left Accent) -->
+            <div class="col-12 col-lg-6">
+              <div class="login-horizontal-card accent-orange-left" data-cap-target="login-member" role="button"
+                tabindex="0">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="login-icon-soft">
+                    <i class="bi bi-person-workspace"></i>
+                  </div>
+                  <div class="flex-grow-1">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                      <h3 class="h5 fw-bold mb-0" style="color: var(--cap-navy);">Member Login</h3>
+                      <span class="login-role-pill">
+                        <i class="bi bi-person-check"></i> Individual Account
+                      </span>
+                    </div>
+                    <p class="text-muted mb-0" style="font-size: 0.9rem; line-height: 1.6;">
+                      Access your candidate &amp; member dashboard to download digital certificates, view exam records,
+                      and manage your profile.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 mt-3 border-top">
+                  <span class="small text-muted" style="font-size: 0.8rem;">
+                    <i class="bi bi-key me-1"></i> Requires Member ID or Email
+                  </span>
+                  <a href="#login-member" data-cap-target="login-member" class="btn-login-portal-outline">
+                    <span>Member Sign In</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Block 5: Center Login (Horizontal Split Card with Deep Navy Left Accent) -->
+            <div class="col-12 col-lg-6">
+              <div class="login-horizontal-card" data-cap-target="login-center" role="button" tabindex="0">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="login-icon-soft">
+                    <i class="bi bi-building-lock"></i>
+                  </div>
+                  <div class="flex-grow-1">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                      <h3 class="h5 fw-bold mb-0" style="color: var(--cap-navy);">Center Login</h3>
+                      <span class="login-role-pill">
+                        <i class="bi bi-building-check"></i> Institutional Admin
+                      </span>
+                    </div>
+                    <p class="text-muted mb-0" style="font-size: 0.9rem; line-height: 1.6;">
+                      Administrative console for authorized training centers to register candidates, submit assessments,
+                      and track compliance.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 mt-3 border-top">
+                  <span class="small text-muted" style="font-size: 0.8rem;">
+                    <i class="bi bi-shield-check me-1"></i> Requires Center Code &amp; Admin Email
+                  </span>
+                  <a href="#login-center" data-cap-target="login-center" class="btn-login-portal-outline">
+                    <span>Center Sign In</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VIEW 1: PAGE 1 — CERTIFICATE VERIFICATION
+         ======================================================= -->
+    <section id="view-verify-cert" class="portal-view">
+      <div class="container" style="max-width: 860px;">
+        <!-- Page Header -->
+        <div class="mb-4">
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <div class="orange-icon-box mb-0" style="width: 44px; height: 44px; font-size: 1.2rem;">
+              <i class="bi bi-patch-check-fill"></i>
+            </div>
+            <div>
+              <h1 class="h3 fw-bold mb-0" style="color: var(--cap-navy);">Certificate Verification</h1>
+              <p class="text-muted small mb-0">Official Global Registry Lookup for Issued Certificates</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Form & Permanent Result Card -->
+        <div class="portal-panel p-4 p-md-5 mb-4">
+          <p class="text-muted mb-4" style="font-size: 0.93rem;">
+            Employers, academic institutions, and licensing bodies can authenticate any qualification issued by
+            <strong>Cambridge Academy of Professionals</strong> by entering the unique Certificate Reference Number
+            printed on the document.
+          </p>
+
+          <!-- Standard Laravel-Compatible Form (Replace action="#" with route('certificate.verify')) -->
+          <form action="#" method="GET">
+            <div class="row g-3">
+              <div class="col-12 col-md-7">
+                <label for="certIdInput" class="form-label-cap">
+                  Certificate ID <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"
+                    style="border-radius: 0.75rem 0 0 0.75rem; border-color: var(--cap-border);">
+                    <i class="bi bi-upc-scan text-muted"></i>
+                  </span>
+                  <input type="text" class="form-control form-control-cap border-start-0" id="certIdInput"
+                    name="certificate_id" placeholder="e.g., CAP-CERT-2026-884"
+                    style="border-radius: 0 0.75rem 0.75rem 0;" required />
+                </div>
+              </div>
+
+              <div class="col-12 col-md-5">
+                <label for="certLastNameInput" class="form-label-cap">
+                  Candidate Last Name <span class="text-muted fw-normal">(Optional)</span>
+                </label>
+                <input type="text" class="form-control form-control-cap" id="certLastNameInput" name="last_name"
+                  placeholder="e.g., Rahman" />
+              </div>
+
+              <div class="col-12 d-flex justify-content-end pt-1">
+                <button type="submit" class="btn btn-cap-orange-rect px-4 w-100 w-sm-auto">
+                  <i class="bi bi-search me-2"></i>Verify Status
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Permanently Visible Verification Result Card (Wrap with @if(isset($certificate)) in Laravel Blade) -->
+          <div class="mt-4 pt-2">
+            <div class="verified-certificate-card">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-3 border-bottom">
+                <span class="verified-badge">
+                  <i class="bi bi-patch-check-fill"></i> VERIFIED &amp; ACTIVE CERTIFICATE
+                </span>
+                <span class="small text-muted font-monospace">Registry Ref: <strong>CAP-CERT-2026-884</strong></span>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Certificate Holder</div>
+                  <div class="fw-bold fs-5" style="color: var(--cap-navy);">Tariqul Islam Rahman</div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Awarding Body</div>
+                  <div class="fw-semibold text-dark">Cambridge Academy of Professionals</div>
+                </div>
+                <div class="col-12">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Qualification Title</div>
+                  <div class="fw-bold" style="color: var(--cap-navy); font-size: 1.05rem;">Certified Supply Chain &amp;
+                    Operations Specialist (CSCOS)</div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Issue Date</div>
+                  <div class="fw-semibold text-dark small">14 February 2026</div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Classification</div>
+                  <div class="fw-semibold text-dark small">Distinction (92%)</div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Registry Status</div>
+                  <div class="fw-bold small" style="color: var(--cap-success);">Active &bull; Valid Globally</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Switcher Bar -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 px-2">
+          <a href="#home" data-cap-target="home" class="text-decoration-none fw-semibold small"
+            style="color: var(--cap-navy);">
+            <i class="bi bi-arrow-left me-1"></i> Back to Portal Home
+          </a>
+          <a href="#verify-center" data-cap-target="verify-center" class="text-decoration-none fw-semibold small"
+            style="color: var(--cap-orange);">
+            Verify an Authorized Center <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VIEW 2: PAGE 2 — CENTER VERIFICATION
+         ======================================================= -->
+    <section id="view-verify-center" class="portal-view">
+      <div class="container" style="max-width: 860px;">
+        <!-- Page Header -->
+        <div class="mb-4">
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <div class="orange-icon-box mb-0" style="width: 44px; height: 44px; font-size: 1.2rem;">
+              <i class="bi bi-building-check"></i>
+            </div>
+            <div>
+              <h1 class="h3 fw-bold mb-0" style="color: var(--cap-navy);">Center Verification</h1>
+              <p class="text-muted small mb-0">Official Directory of Authorized Training &amp; Examination Centers</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Form & Permanent Result Card -->
+        <div class="portal-panel p-4 p-md-5 mb-4">
+          <p class="text-muted mb-4" style="font-size: 0.93rem;">
+            Confirm whether a training academy, examination venue, or partner center holds active institutional
+            authorization from <strong>Cambridge Academy of Professionals</strong>.
+          </p>
+
+          <!-- Standard Laravel-Compatible Form (Replace action="#" with route('center.verify')) -->
+          <form action="#" method="GET">
+            <div class="row g-3">
+              <div class="col-12 col-md-7">
+                <label for="centerCodeInput" class="form-label-cap">
+                  Center Code or Registered Center Name <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"
+                    style="border-radius: 0.75rem 0 0 0.75rem; border-color: var(--cap-border);">
+                    <i class="bi bi-bank2 text-muted"></i>
+                  </span>
+                  <input type="text" class="form-control form-control-cap border-start-0" id="centerCodeInput"
+                    name="center_code" placeholder="e.g., CAP-CTR-409 or Oxford Global Academy"
+                    style="border-radius: 0 0.75rem 0.75rem 0;" required />
+                </div>
+              </div>
+
+              <div class="col-12 col-md-5">
+                <label for="centerCountrySelect" class="form-label-cap">
+                  Country / Region <span class="text-muted fw-normal">(Optional)</span>
+                </label>
+                <select class="form-select form-select-cap" id="centerCountrySelect" name="country">
+                  <option value="">All Regions &amp; Countries</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="United Arab Emirates">United Arab Emirates</option>
+                  <option value="Bangladesh">Bangladesh</option>
+                  <option value="Singapore">Singapore</option>
+                  <option value="Malaysia">Malaysia</option>
+                  <option value="Canada">Canada</option>
+                </select>
+              </div>
+
+              <div class="col-12 d-flex justify-content-end pt-1">
+                <button type="submit" class="btn btn-cap-orange-rect px-4 w-100 w-sm-auto">
+                  <i class="bi bi-shield-check me-2"></i>Verify Status
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Permanently Visible Verification Result Card (Wrap with @if(isset($center)) in Laravel Blade) -->
+          <div class="mt-4 pt-2">
+            <div class="verified-certificate-card">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-3 border-bottom">
+                <span class="verified-badge">
+                  <i class="bi bi-building-check"></i> AUTHORIZED TRAINING CENTER
+                </span>
+                <span class="small text-muted font-monospace">Center Code: <strong>CAP-CTR-409</strong></span>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Registered Center Name</div>
+                  <div class="fw-bold fs-5" style="color: var(--cap-navy);">Oxford Global Management &amp; Leadership
+                    Academy</div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Authorization Tier</div>
+                  <div class="fw-semibold text-dark small">Premier Authorized Training Center</div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Location &amp; Jurisdiction</div>
+                  <div class="fw-semibold text-dark small">London, United Kingdom</div>
+                </div>
+                <div class="col-12">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Approved Program Scope</div>
+                  <div class="fw-semibold text-dark small">Supply Chain, Project Management, Executive Leadership &amp;
+                    Finance</div>
+                </div>
+                <div class="col-6">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Valid Through</div>
+                  <div class="fw-semibold text-dark small">31 December 2028</div>
+                </div>
+                <div class="col-6">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Standing</div>
+                  <div class="fw-bold small" style="color: var(--cap-success);">Authorized &amp; In Good Standing</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Switcher Bar -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 px-2">
+          <a href="#home" data-cap-target="home" class="text-decoration-none fw-semibold small"
+            style="color: var(--cap-navy);">
+            <i class="bi bi-arrow-left me-1"></i> Back to Portal Home
+          </a>
+          <a href="#verify-member" data-cap-target="verify-member" class="text-decoration-none fw-semibold small"
+            style="color: var(--cap-orange);">
+            Verify a Registered Member <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VIEW 3: PAGE 3 — MEMBER VERIFICATION (NEW!)
+         ======================================================= -->
+    <section id="view-verify-member" class="portal-view">
+      <div class="container" style="max-width: 860px;">
+        <!-- Page Header -->
+        <div class="mb-4">
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <div class="orange-icon-box mb-0" style="width: 44px; height: 44px; font-size: 1.2rem;">
+              <i class="bi bi-person-check-fill"></i>
+            </div>
+            <div>
+              <h1 class="h3 fw-bold mb-0" style="color: var(--cap-navy);">Member Verification</h1>
+              <p class="text-muted small mb-0">Official Registry Lookup for Active Professional Members</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Form & Permanent Result Card -->
+        <div class="portal-panel p-4 p-md-5 mb-4">
+          <p class="text-muted mb-4" style="font-size: 0.93rem;">
+            Validate an individual's active membership standing, professional grade, and fellowship designation with
+            <strong>Cambridge Academy of Professionals</strong> by entering their official Member ID.
+          </p>
+
+          <!-- Standard Laravel-Compatible Form (Replace action="#" with route('member.verify')) -->
+          <form action="#" method="GET">
+            <div class="row g-3">
+              <div class="col-12 col-md-7">
+                <label for="memberVerifyIdInput" class="form-label-cap">
+                  Member ID <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"
+                    style="border-radius: 0.75rem 0 0 0.75rem; border-color: var(--cap-border);">
+                    <i class="bi bi-person-vcard text-muted"></i>
+                  </span>
+                  <input type="text" class="form-control form-control-cap border-start-0" id="memberVerifyIdInput"
+                    name="member_id" placeholder="e.g., CAP-MEM-2026-1042" style="border-radius: 0 0.75rem 0.75rem 0;"
+                    required />
+                </div>
+              </div>
+
+              <div class="col-12 col-md-5">
+                <label for="memberVerifyNameInput" class="form-label-cap">
+                  Member Full Name <span class="text-muted fw-normal">(Optional)</span>
+                </label>
+                <input type="text" class="form-control form-control-cap" id="memberVerifyNameInput" name="member_name"
+                  placeholder="e.g., Dr. Farhana Kabir" />
+              </div>
+
+              <div class="col-12 d-flex justify-content-end pt-1">
+                <button type="submit" class="btn btn-cap-orange-rect px-4 w-100 w-sm-auto">
+                  <i class="bi bi-person-check me-2"></i>Verify Status
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Permanently Visible Verification Result Card (Wrap with @if(isset($member)) in Laravel Blade) -->
+          <div class="mt-4 pt-2">
+            <div class="verified-certificate-card">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-3 border-bottom">
+                <span class="verified-badge">
+                  <i class="bi bi-person-check-fill"></i> ACTIVE REGISTERED MEMBER
+                </span>
+                <span class="small text-muted font-monospace">Member ID: <strong>CAP-MEM-2026-1042</strong></span>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Member Full Name</div>
+                  <div class="fw-bold fs-5" style="color: var(--cap-navy);">Dr. Farhana Kabir, FCAP</div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Membership Grade</div>
+                  <div class="fw-semibold text-dark">Fellow Member (FCAP)</div>
+                </div>
+                <div class="col-12">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Professional Specialization</div>
+                  <div class="fw-bold" style="color: var(--cap-navy); font-size: 1.02rem;">Corporate Governance, Risk
+                    Management &amp; Strategic Leadership</div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Member Since</div>
+                  <div class="fw-semibold text-dark small">10 January 2023</div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Valid Through</div>
+                  <div class="fw-semibold text-dark small">31 December 2027</div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <div class="small text-muted text-uppercase fw-semibold"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Membership Status</div>
+                  <div class="fw-bold small" style="color: var(--cap-success);">Active &bull; In Good Standing</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Switcher Bar -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 px-2">
+          <a href="#home" data-cap-target="home" class="text-decoration-none fw-semibold small"
+            style="color: var(--cap-navy);">
+            <i class="bi bi-arrow-left me-1"></i> Back to Portal Home
+          </a>
+          <a href="#verify-cert" data-cap-target="verify-cert" class="text-decoration-none fw-semibold small"
+            style="color: var(--cap-orange);">
+            Verify an Individual Certificate <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VIEW 4: PAGE 4 — MEMBER LOGIN
+         ======================================================= -->
+    <section id="view-login-member" class="portal-view">
+      <div class="container" style="max-width: 520px;">
+        <!-- Executive Login Card -->
+        <div class="portal-panel overflow-hidden">
+          <!-- Deep Navy Top Banner -->
+          <div class="login-card-header-navy text-center">
+            <div class="orange-icon-box mx-auto mb-3" style="width: 52px; height: 52px;">
+              <i class="bi bi-person-badge-fill"></i>
+            </div>
+            <h1 class="h4 fw-bold text-white mb-1">Member Login</h1>
+            <p class="mb-0 small" style="color: #CBD5E1;">
+              Sign in to access your digital credentials, exam records, and member dashboard.
+            </p>
+          </div>
+
+          <!-- Form Body -->
+          <div class="p-4 p-md-5">
+            <!-- Standard Laravel-Compatible Form (Add @csrf and action="{{ route('member.login') }}" in Blade) -->
+            <form action="#" method="POST">
+              <div class="mb-3">
+                <label for="memberEmailInput" class="form-label-cap">
+                  Member ID or Registered Email <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"
+                    style="border-radius: 0.75rem 0 0 0.75rem; border-color: var(--cap-border);">
+                    <i class="bi bi-envelope text-muted"></i>
+                  </span>
+                  <input type="text" class="form-control form-control-cap border-start-0" id="memberEmailInput"
+                    name="email" placeholder="e.g., member@professional.org or CAP-MEM-1042"
+                    style="border-radius: 0 0.75rem 0.75rem 0;" required />
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center">
+                  <label for="memberPasswordInput" class="form-label-cap mb-1">
+                    Password <span class="text-danger">*</span>
+                  </label>
+                  <a href="/password/reset" class="small text-decoration-none fw-semibold"
+                    style="color: var(--cap-orange);">
+                    Forgot Password?
+                  </a>
+                </div>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"
+                    style="border-radius: 0.75rem 0 0 0.75rem; border-color: var(--cap-border);">
+                    <i class="bi bi-lock text-muted"></i>
+                  </span>
+                  <input type="password" class="form-control form-control-cap border-start-0 border-end-0"
+                    id="memberPasswordInput" name="password" placeholder="Enter your secure password" required />
+                  <button class="btn btn-outline-secondary border-start-0 bg-light" type="button"
+                    data-cap-toggle-password="memberPasswordInput"
+                    style="border-radius: 0 0.75rem 0.75rem 0; border-color: var(--cap-border);"
+                    aria-label="Toggle password visibility">
+                    <i class="bi bi-eye text-muted"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="rememberMemberCheck" name="remember" />
+                  <label class="form-check-label small text-muted" for="rememberMemberCheck">
+                    Keep me signed in on this device
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-cap-orange-rect w-100 py-2.5 fw-bold">
+                Sign In to Member Dashboard <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </form>
+
+            <!-- Divider & Cross-Navigation -->
+            <hr class="my-4" style="border-color: var(--cap-border);" />
+
+            <div class="text-center">
+              <p class="small text-muted mb-2">Logging in on behalf of an authorized center?</p>
+              <a href="#login-center" data-cap-target="login-center"
+                class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold"
+                style="color: var(--cap-navy); border-color: var(--cap-border);">
+                <i class="bi bi-building-lock me-1 text-warning"></i> Switch to Center Login
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VIEW 5: PAGE 5 — CENTER LOGIN
+         ======================================================= -->
+    <section id="view-login-center" class="portal-view">
+      <div class="container" style="max-width: 540px;">
+        <!-- Executive Center Login Card -->
+        <div class="portal-panel overflow-hidden">
+          <!-- Deep Navy Top Banner -->
+          <div class="login-card-header-navy text-center">
+            <div class="orange-icon-box mx-auto mb-3" style="width: 52px; height: 52px;">
+              <i class="bi bi-shield-lock-fill"></i>
+            </div>
+            <h1 class="h4 fw-bold text-white mb-1">Center Login</h1>
+            <p class="mb-0 small" style="color: #CBD5E1;">
+              Authorized administrative gateway for approved examination and training centers.
+            </p>
+          </div>
+
+          <!-- Form Body -->
+          <div class="p-4 p-md-5">
+            <!-- Security Notice Strip -->
+            <div class="d-flex align-items-center gap-2 p-2.5 px-3 rounded-3 mb-4"
+              style="background-color: #EEF2F9; border: 1px solid rgba(37, 52, 102, 0.14);">
+              <i class="bi bi-info-circle-fill" style="color: var(--cap-navy);"></i>
+              <span class="small" style="color: var(--cap-navy); font-size: 0.8rem;">
+                Restricted to authorized Center Coordinators &amp; Academic Directors.
+              </span>
+            </div>
+
+            <!-- Standard Laravel-Compatible Form (Add @csrf and action="{{ route('center.login') }}" in Blade) -->
+            <form action="#" method="POST">
+              <div class="mb-3">
+                <label for="centerLoginCodeInput" class="form-label-cap">
+                  Center Code <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"
+                    style="border-radius: 0.75rem 0 0 0.75rem; border-color: var(--cap-border);">
+                    <i class="bi bi-building text-muted"></i>
+                  </span>
+                  <input type="text" class="form-control form-control-cap border-start-0" id="centerLoginCodeInput"
+                    name="center_code" placeholder="e.g., CAP-CTR-409" style="border-radius: 0 0.75rem 0.75rem 0;"
+                    required />
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="centerAdminEmailInput" class="form-label-cap">
+                  Official Center Email <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"
+                    style="border-radius: 0.75rem 0 0 0.75rem; border-color: var(--cap-border);">
+                    <i class="bi bi-envelope-at text-muted"></i>
+                  </span>
+                  <input type="email" class="form-control form-control-cap border-start-0" id="centerAdminEmailInput"
+                    name="email" placeholder="admin@authorized-center.edu" style="border-radius: 0 0.75rem 0.75rem 0;"
+                    required />
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center">
+                  <label for="centerPasswordInput" class="form-label-cap mb-1">
+                    Administrative Password <span class="text-danger">*</span>
+                  </label>
+                  <a href="/center/password/reset" class="small text-decoration-none fw-semibold"
+                    style="color: var(--cap-orange);">
+                    Reset Password?
+                  </a>
+                </div>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"
+                    style="border-radius: 0.75rem 0 0 0.75rem; border-color: var(--cap-border);">
+                    <i class="bi bi-key text-muted"></i>
+                  </span>
+                  <input type="password" class="form-control form-control-cap border-start-0 border-end-0"
+                    id="centerPasswordInput" name="password" placeholder="Enter center password" required />
+                  <button class="btn btn-outline-secondary border-start-0 bg-light" type="button"
+                    data-cap-toggle-password="centerPasswordInput"
+                    style="border-radius: 0 0.75rem 0.75rem 0; border-color: var(--cap-border);"
+                    aria-label="Toggle password visibility">
+                    <i class="bi bi-eye text-muted"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-cap-navy w-100 py-2.5 fw-bold">
+                <i class="bi bi-shield-check me-2 text-warning"></i>Access Center Administration Console
+              </button>
+            </form>
+
+            <!-- Divider & Cross-Navigation -->
+            <hr class="my-4" style="border-color: var(--cap-border);" />
+
+            <div class="text-center">
+              <p class="small text-muted mb-2">Are you an individual candidate or certified member?</p>
+              <a href="#login-member" data-cap-target="login-member"
+                class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold"
+                style="color: var(--cap-navy); border-color: var(--cap-border);">
+                <i class="bi bi-person-badge me-1 text-warning"></i> Switch to Member Login
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER (DEEP NAVY #253466 MATCHING REFERENCE DESIGN)
+       ========================================================= -->
+  <footer class="cap-footer">
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+        <!-- Brand Column with White Logo Box -->
+        <div class="col-12 col-lg-4">
+          <div class="footer-logo-box">
+            <div class="brand-content custombc mb-3">
+              <a href="/">
+                <img src="https://cambridgeacademy.uk/contents/website/imgs/Cambridge-transparent.png" class="img-fluid"
+                  alt="">
+              </a>
+            </div>
+          </div>
+          <p class="small mb-0" style="color: #CBD5E1; line-height: 1.65; max-width: 340px;">
+            An international credentialing and accreditation body upholding global standards in professional education,
+            executive certification, and institutional excellence.
+          </p>
+        </div>
+
+        <!-- Column 1: Verification (3 Items) -->
+        <div class="col-6 col-sm-4 col-lg-3">
+          <h4 class="footer-col-title">Verification</h4>
+          <ul class="list-unstyled mb-0">
+            <li><a class="footer-link" href="#verify-cert" data-cap-target="verify-cert">Certificate Verification</a>
+            </li>
+            <li><a class="footer-link" href="#verify-center" data-cap-target="verify-center">Center Verification</a>
+            </li>
+            <li><a class="footer-link" href="#verify-member" data-cap-target="verify-member">Member Verification</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Portal Access (2 Items) -->
+        <div class="col-6 col-sm-4 col-lg-2">
+          <h4 class="footer-col-title">Portal Access</h4>
+          <ul class="list-unstyled mb-0">
+            <li><a class="footer-link" href="#login-member" data-cap-target="login-member">Member Login</a></li>
+            <li><a class="footer-link" href="#login-center" data-cap-target="login-center">Center Login</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Quick Links -->
+        <div class="col-12 col-sm-4 col-lg-2">
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="list-unstyled mb-0">
+            <li><a class="footer-link" href="#home" data-cap-target="home">Portal Home</a></li>
+            <li><a class="footer-link" href="/">Main Website</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          &copy; 2026 Cambridge Academy of Professionals. All Rights Reserved.
+        </div>
+        <a href="#top" class="scroll-top-btn text-decoration-none" aria-label="Scroll to top">
+          <i class="bi bi-chevron-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Isolated, Conflict-Free Script (Safe for Laravel Blade integration) -->
+  <script>
+    (function () {
+      'use strict';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        // 1. Password Visibility Toggle (Safe for Login Blade views)
+        document.querySelectorAll('[data-cap-toggle-password]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetId = btn.getAttribute('data-cap-toggle-password');
+            var input = document.getElementById(targetId);
+            var icon = btn.querySelector('i');
+            if (!input) return;
+
+            if (input.type === 'password') {
+              input.type = 'text';
+              if (icon) {
+                icon.classList.remove('bi-eye');
+                icon.classList.add('bi-eye-slash');
+              }
+            } else {
+              input.type = 'password';
+              if (icon) {
+                icon.classList.remove('bi-eye-slash');
+                icon.classList.add('bi-eye');
+              }
+            }
+          });
+        });
+
+        // 2. Prototype Single-File Section Switcher
+        // (When splitting into separate Laravel Blade files, replace href="#..." with route() URLs and remove this block)
+        function activateView(viewName) {
+          var targetSection = document.getElementById('view-' + viewName);
+          if (!targetSection) return;
+
+          document.querySelectorAll('.portal-view').forEach(function (section) {
+            section.classList.remove('active-view');
+          });
+          targetSection.classList.add('active-view');
+
+          document.querySelectorAll('.cap-nav-link').forEach(function (link) {
+            link.classList.remove('active-nav');
+          });
+          document.querySelectorAll('.cap-dropdown-item').forEach(function (item) {
+            item.classList.remove('active-item');
+          });
+
+          if (viewName === 'home') {
+            var homeNav = document.getElementById('nav-home');
+            if (homeNav) homeNav.classList.add('active-nav');
+          } else if (viewName.indexOf('verify-') === 0) {
+            var verifyNav = document.getElementById('nav-verification-dropdown');
+            var verifyDrop = document.getElementById('drop-' + viewName);
+            if (verifyNav) verifyNav.classList.add('active-nav');
+            if (verifyDrop) verifyDrop.classList.add('active-item');
+          } else if (viewName.indexOf('login-') === 0) {
+            var loginNav = document.getElementById('nav-login-dropdown');
+            var loginDrop = document.getElementById('drop-' + viewName);
+            if (loginNav) loginNav.classList.add('active-nav');
+            if (loginDrop) loginDrop.classList.add('active-item');
+          }
+
+          // Close mobile navbar if expanded
+          var navbarCollapse = document.getElementById('capMainNavbar');
+          if (navbarCollapse && navbarCollapse.classList.contains('show') && window.bootstrap) {
+            var bsCollapse = window.bootstrap.Collapse.getInstance(navbarCollapse);
+            if (bsCollapse) bsCollapse.hide();
+          }
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('[data-cap-target]').forEach(function (el) {
+          el.addEventListener('click', function (e) {
+            var targetView = el.getAttribute('data-cap-target');
+            if (targetView && document.getElementById('view-' + targetView)) {
+              e.preventDefault();
+              activateView(targetView);
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
